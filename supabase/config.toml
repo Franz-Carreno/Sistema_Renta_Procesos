@@ -1,0 +1,4 @@
+project_id = "zqugtnpmxeaokczcwqcu"
+
+[functions.check-expired-rentals]
+verify_jwt = false

@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Paleta inspirada en la costa norte de Perú - océano, arena, atardecer */
+    --background: 210 30% 98%;
+    --foreground: 210 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+
+    /* Azul océano profundo */
+    --primary: 200 80% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Arena dorada */
+    --secondary: 35 60% 90%;
+    --secondary-foreground: 35 50% 20%;
+
+    /* Turquesa claro */
+    --muted: 180 30% 94%;
+    --muted-foreground: 200 20% 40%;
+
+    /* Coral atardecer */
+    --accent: 15 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 88%;
+    --input: 200 20% 88%;
+    --ring: 200 80% 40%;
+
+    --radius: 0.75rem;
+
+    /* Colores adicionales del sistema */
+    --ocean-light: 195 70% 85%;
+    --ocean-medium: 200 75% 50%;
+    --ocean-dark: 205 85% 30%;
+    --sand-light: 40 50% 95%;
+    --sand-medium: 35 45% 80%;
+    --sand-dark: 30 40% 40%;
+    --sunset-orange: 20 90% 55%;
+    --sunset-pink: 350 70% 65%;
+    --sunset-gold: 45 100% 60%;
+    --palm-green: 150 40% 35%;
+    --success: 150 60% 40%;
+    --warning: 45 100% 50%;
+
+    /* Gradientes */
+    --gradient-ocean: linear-gradient(135deg, hsl(200 80% 45%), hsl(195 75% 55%));
+    --gradient-sunset: linear-gradient(135deg, hsl(15 80% 55%), hsl(350 70% 60%), hsl(320 60% 55%));
+    --gradient-sand: linear-gradient(135deg, hsl(40 50% 95%), hsl(35 45% 85%));
+    --gradient-hero: linear-gradient(135deg, hsl(200 80% 35%), hsl(195 70% 45%), hsl(180 60% 50%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(200 30% 98%));
+
+    /* Sombras */
+    --shadow-sm: 0 2px 8px -2px hsl(200 50% 20% / 0.1);
+    --shadow-md: 0 8px 24px -8px hsl(200 50% 20% / 0.15);
+    --shadow-lg: 0 16px 48px -12px hsl(200 50% 20% / 0.2);
+    --shadow-glow: 0 0 40px hsl(200 80% 50% / 0.3);
+
+    --sidebar-background: 200 30% 98%;
+    --sidebar-foreground: 200 50% 20%;
+    --sidebar-primary: 200 80% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 30% 94%;
+    --sidebar-accent-foreground: 200 50% 20%;
+    --sidebar-border: 200 20% 88%;
+    --sidebar-ring: 200 80% 40%;
+  }
+
+  .dark {
+    --background: 210 50% 8%;
+    --foreground: 200 20% 95%;
+
+    --card: 210 45% 12%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 210 45% 12%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 195 75% 55%;
+    --primary-foreground: 210 50% 8%;
+
+    --secondary: 35 30% 25%;
+    --secondary-foreground: 35 40% 90%;
+
+    --muted: 210 40% 18%;
+    --muted-foreground: 200 20% 65%;
+
+    --accent: 20 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 20%;
+    --input: 210 40% 20%;
+    --ring: 195 75% 55%;
+
+    --ocean-light: 200 50% 25%;
+    --ocean-medium: 200 70% 45%;
+    --ocean-dark: 205 80% 25%;
+    --sand-light: 35 25% 20%;
+    --sand-medium: 35 30% 35%;
+    --sand-dark: 30 35% 55%;
+
+    --gradient-ocean: linear-gradient(135deg, hsl(200 70% 35%), hsl(195 65% 45%));
+    --gradient-sunset: linear-gradient(135deg, hsl(15 70% 45%), hsl(350 60% 50%), hsl(320 50% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 60% 15%), hsl(200 70% 25%), hsl(195 65% 35%));
+
+    --sidebar-background: 210 50% 10%;
+    --sidebar-foreground: 200 20% 90%;
+    --sidebar-primary: 195 75% 55%;
+    --sidebar-primary-foreground: 210 50% 8%;
+    --sidebar-accent: 210 40% 18%;
+    --sidebar-accent-foreground: 200 20% 90%;
+    --sidebar-border: 210 40% 20%;
+    --sidebar-ring: 195 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-card/80 border border-border/50;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-xl bg-card/90 border border-border/30;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-ocean);
+  }
+
+  .gradient-sunset-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-sunset);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-ocean {
+    background: var(--gradient-ocean);
+    @apply text-primary-foreground font-medium transition-all duration-300;
+  }
+
+  .btn-ocean:hover {
+    @apply opacity-90 scale-[1.02];
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-sunset {
+    background: var(--gradient-sunset);
+    @apply text-primary-foreground font-medium transition-all duration-300;
+  }
+
+  .btn-sunset:hover {
+    @apply opacity-90 scale-[1.02];
+  }
+
+  .input-styled {
+    @apply bg-background border-border focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-wave {
+    animation: wave 8s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.4s ease-out forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(5px) rotate(1deg); }
+    75% { transform: translateX(-5px) rotate(-1deg); }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+}
